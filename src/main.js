@@ -16,7 +16,7 @@ console.log(width());
 const FLOOR_HEIGHT = height() / 15;
 const JUMP_FORCE = width() > 1300 ? 650 : 500;
 const SPEED = width() > 1300 ? 480 : 150;
-const scrollSpeed = 200;
+const scrollSpeed = 100;
 
 let last = 0;
 const targetFPS = 30;
@@ -36,7 +36,7 @@ scene("game", () => {
   // SNOOPY
   const player = add([
     sprite("snoop1", { height: height() / 10 }),
-    scale(-1, 1),
+    scale(3, 3),
     pos(height() / 10 + 50, 100),
     "snoop1",
     area(),
@@ -69,7 +69,7 @@ scene("game", () => {
 
   function spawnDoghouse() {
     add([
-      sprite("doghouse", { height: height() / rand(5, 6.3) }),
+      sprite("doghouse", { height: height() / rand(2, 4) }),
       area(),
       pos(width(), height() - FLOOR_HEIGHT),
       anchor("botleft"),
@@ -105,7 +105,7 @@ scene("game", () => {
   }
 
   function spawnBallon() {
-    const ballonHeight = height() / rand(2, 3);
+    const ballonHeight = height() / rand(3, 4);
 
     const minY = FLOOR_HEIGHT + ballonHeight;
     const maxY = height() - FLOOR_HEIGHT;
